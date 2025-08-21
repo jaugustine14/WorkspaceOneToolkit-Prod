@@ -1,0 +1,60 @@
+import json
+import pandas as pd
+from datetime import date
+from requests.auth import HTTPBasicAuth
+import requests
+import csv
+import os
+
+from dotenv import load_dotenv
+
+load_dotenv()   # this loads values from .env into environment variables
+
+# UniversalVariables
+Today = str(date.today())
+Directory = os.getcwd()
+# Comment out the next line and uncomment the second line if you'd like to use environment varibles instead of manually typing the server URL
+InputURL = input("Server Number (If your Server is CN123 then input 123):\n")
+# InputURL = os.getenv("API_URL_PROD")
+# InputAPIKey = input('Input API KEY?\n')
+# InputUsername = input('Username?\n')
+# InputPassword = input('Password?\n')
+Username = r'username'  # InputUsername
+Password = 'Password'  # InputPassword
+# InputAPIKey (1234prod)
+APIKey = 'apikey'
+
+Headers = {'Accept': 'application/json', 'aw-tenant-code': APIKey}
+Auth = HTTPBasicAuth(Username, Password)
+Path = "Exports/" + Today + "-" + "CN" + InputURL + "(Prod)"
+URL = "https://cn" + InputURL + \
+    ".awmdm.com/api/system/users/search?locationgroupId=56789&SecurityType=1&PageSize=60000"
+isExist = os.path.exists(Path)
+if not isExist:
+    os.makedirs(Path)
+
+# Request
+req = requests.get(URL, headers=Headers, auth=Auth)
+# print(req.text) #testing repsonse
+
+# WriteResponse
+with open(os.path.join(Path, 'Response-' + Today + '.txt'), 'w') as responsejson:
+    responsejson.write(req.text)
+
+# Converting From JSON to CSV Format
+with open(os.path.join(Path, 'Response-' + Today + '.txt'), 'r') as readjson:
+    data = json.loads(readjson.read())
+
+df = pd.json_normalize(data['Users'])
+
+# Write to CSV
+df.to_csv(os.path.join(Path, 'Users-' + Today + '.csv'), index=False)
+
+
+# Filter to Delete List Based of Inactive Status and Directory User
+alluserscsv = pd.read_csv(os.path.join(Path, 'Users-' + Today + '.csv'))
+InactiveDirectoryUserscsv = alluserscsv[(alluserscsv['Status'] == False) &
+                                        ((alluserscsv['EnrolledDevicesCount'] == 0) |
+                                         (alluserscsv['EnrolledDevicesCount'].isna()))]
+InactiveDirectoryUserscsv.to_csv(os.path.join(
+    Path, 'UsersToDelete-' + Today + '.csv'), index=False)

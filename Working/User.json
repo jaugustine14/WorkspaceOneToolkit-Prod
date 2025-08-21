@@ -1,0 +1,37 @@
+{
+    "lastName": "Lastname",
+    "manager": {
+        "displayName": "Lastname, FirstName",
+        "name": "123456"
+    },
+    "displayName": "Lastname, FirstLastname",
+    "employeeNumber": "9876543",
+    "firstName": "FirstLastname",
+    "attributes": {
+        "costcentercode": "1234567",
+        "workerStatus": "active",
+        "accountingunit": "1234567",
+        "managerdisplayname": "Lastname, FirstName",
+        "allCostCenterCodes": "1234567",
+        "jobFamily": "Family",
+        "state": "TN",
+        "zip": "12345",
+        "usertype": "E",
+        "lastname": "L",
+        "phone": "+1 123-456-7890",
+        "costcentername": "Location",
+        "locationCode": "locationCode",
+        "serviceLine": "Service",
+        "city": "City",
+        "title": "Job Title",
+        "employeeStatus": "Full-time",
+        "department": "Department",
+        "email": "Firstname.Lastname@company.com",
+        "locationName": "Location Name",
+        "address1": "Address",
+        "lastHrActionDateType": "HRAction",
+        "cloudLifecycleState": "active",
+        "hireDateType": "1900-01-01"
+    }
+}
+
